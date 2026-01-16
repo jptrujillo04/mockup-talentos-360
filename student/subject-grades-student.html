@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Detalle de notas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="student-subject-grades">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/student/dashboard-student.html">Inicio Estudiante</a>
+        <a href="/student/profile-student.html">Perfil</a>
+        <a href="/student/payments-student.html">Estado de cuenta</a>
+        <a href="/student/grades-student.html" class="active">Notas</a>
+        <a href="/student/activities-student.html">Actividades</a>
+        <a href="/student/observer-student.html">Observador</a>
+        <a href="/student/resources-student.html">Material de apoyo</a>
+        <a href="/student/mail-student.html">Correo</a>
+        <a href="/index.html">Landing</a>
+        <a class="logout-link" href="/login.html">
+          <img data-student-avatar src="https://ui-avatars.com/api/?background=1b4b8c&color=fff&bold=true&name=Estudiante&size=128" alt="Avatar estudiante" />
+          <span>Cerrar Sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">
+            <a href="/student/grades-student.html" style="color:var(--primary); text-decoration:none;">Notas</a> · Materia
+          </p>
+        </div>
+      </header>
+
+      <section class="card" style="margin-bottom:1.5rem;">
+        <div class="flex-between" style="gap:1.25rem; flex-wrap:wrap; align-items:center;">
+          <div>
+            <h2 class="section-title" id="subject-grades-name" style="margin:0;">-</h2>
+            <p id="subject-grades-teacher" style="color:var(--muted); margin:0.35rem 0 0;">Docente asignado</p>
+          </div>
+          <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+            <div>
+              <p class="label">Promedio general</p>
+              <strong id="subject-grades-score">-</strong>
+            </div>
+            <div>
+              <p class="label">Actividades</p>
+              <strong id="subject-grades-count">-</strong>
+            </div>
+            <div>
+              <p class="label">Último periodo</p>
+              <strong id="subject-grades-last-period">-</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <header style="margin-bottom:1rem;">
+          <h2 class="section-title" style="margin:0;">Notas por periodo</h2>
+          <p style="color:var(--muted); margin:0.35rem 0 0;">Consulta las calificaciones obtenidas en cada actividad.</p>
+        </header>
+        <div id="subject-grades-periods" class="list" style="display:flex; flex-direction:column; gap:1.25rem;"></div>
+        <div id="subject-grades-empty" style="display:none; text-align:center; color:var(--muted); padding:2rem 0;">
+          No hay actividades registradas para esta materia.
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

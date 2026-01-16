@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Trabaje con Nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body class="layout-landing" data-page="work-with-us">
+  <header style="background: linear-gradient(120deg, #1b4b8c, #143669); color: #fff; padding: 1.5rem 5vw;">
+    <div class="flex-between">
+      <div class="logo" style="font-size: 1.6rem; font-weight: 700;">Talentos 360</div>
+      <nav style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="btn" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);">
+          Volver al sitio
+        </a>
+        <a href="login.html" class="btn" style="background: #fff; color: #143669;">Iniciar Sesión</a>
+      </nav>
+    </div>
+    <div style="margin-top: 2.5rem; max-width: 900px;">
+      <p style="letter-spacing: 0.35rem; text-transform: uppercase; font-size: 0.9rem; opacity: 0.8;">Convocatoria</p>
+      <h1 style="font-size: clamp(2.2rem, 3.2vw, 3.2rem); margin: 1rem 0;">Trabaje con Nosotros</h1>
+      <p style="opacity: 0.9;">Registra tu información para postularte como docente o aspirante. Completa el formulario y adjunta tu hoja de vida.</p>
+    </div>
+  </header>
+
+  <main style="padding: 4rem 5vw;">
+    <section class="card" style="max-width: 980px; margin: 0 auto;">
+      <div class="flex-between" style="margin-bottom: 1.5rem; gap: 1rem;">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0.25rem;">Formulario de postulación</h2>
+          <p style="color: var(--muted);">Buscamos educadores con visión 360°</p>
+        </div>
+        <a href="index.html#talentos" class="btn btn-outline">Ver funcionalidades</a>
+      </div>
+
+      <form id="work-with-us-form" class="grid" style="grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1rem;">
+        <label>
+          <span>Tipo de perfil</span>
+          <select name="profileType" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option value="Docente">Docente</option>
+            <option value="Aspirante">Aspirante</option>
+            <option value="Practicante">Practicante</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Nombre(s)</span>
+          <input class="input" name="firstName" type="text" placeholder="Ej: María" required />
+        </label>
+
+        <label>
+          <span>Apellido(s)</span>
+          <input class="input" name="lastName" type="text" placeholder="Ej: Pérez" required />
+        </label>
+
+        <label>
+          <span>Correo</span>
+          <input class="input" name="email" type="email" placeholder="correo@talentos.com" required />
+        </label>
+
+        <label>
+          <span>Teléfono</span>
+          <input class="input" name="phone" type="tel" placeholder="Ej: +57 300 000 0000" required />
+        </label>
+
+        <label>
+          <span>Ciudad</span>
+          <input class="input" name="city" type="text" placeholder="Ej: Bogotá" required />
+        </label>
+
+        <label>
+          <span>Documento</span>
+          <input class="input" name="document" type="text" placeholder="CC / CE" required />
+        </label>
+
+        <label>
+          <span>Área o asignatura</span>
+          <input class="input" name="area" type="text" placeholder="Ej: Matemáticas" required />
+        </label>
+
+        <label>
+          <span>Años de experiencia</span>
+          <input class="input" name="experience" type="number" min="0" step="1" placeholder="Ej: 5" required />
+        </label>
+
+        <label>
+          <span>Disponibilidad</span>
+          <select name="availability" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option value="Tiempo completo">Tiempo completo</option>
+            <option value="Medio tiempo">Medio tiempo</option>
+            <option value="Por horas">Por horas</option>
+          </select>
+        </label>
+
+        <label style="grid-column: 1 / -1;">
+          <span>Perfil profesional (resumen)</span>
+          <textarea name="summary" rows="4" placeholder="Cuéntanos sobre tu formación, enfoque pedagógico y logros." required></textarea>
+        </label>
+
+        <label style="grid-column: 1 / -1;">
+          <span>Enlace a LinkedIn o portafolio (opcional)</span>
+          <input class="input" name="portfolio" type="url" placeholder="https://..." />
+        </label>
+
+        <label style="grid-column: 1 / -1;">
+          <span>Hoja de vida</span>
+          <input class="input" name="cv" type="file" accept=".pdf,.doc,.docx" required />
+        </label>
+
+        <div style="display: grid; gap: 0.75rem; grid-column: 1 / -1;">
+          <button class="btn" type="submit" style="width: 100%;">Enviar Perfil</button>
+          <p style="color: var(--muted); font-size: 0.9rem;">Este formulario es una demo. En la versión productiva, la información se enviará al área de Talento Humano.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer style="padding: 2rem 5vw; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <p>© 2025 Talentos 360 · Ecosistema Educativo</p>
+    <a href="index.html" class="btn btn-outline">Volver</a>
+  </footer>
+</body>
+
+</html>

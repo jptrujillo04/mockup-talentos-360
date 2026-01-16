@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Archivos (Profesor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="teacher-uploads">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="./dashboard-teacher.html">Inicio Profesor</a>
+        <a href="./profile-teacher.html">Perfil</a>
+        <a href="./grading-teacher.html">Calificar</a>
+        <a href="./attendance-teacher.html">Asistencia</a>
+        <a href="./uploads-teacher.html" class="active">Archivos</a>
+        <a href="./observer-teacher.html">Observador</a>
+        <a href="./mail-teacher.html">Correo</a>
+        <a class="logout-link" href="../login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <div class="breadcrumb">PROFESOR</div>
+          <h1>Archivos</h1>
+          <p style="color:var(--muted); margin-top:0.35rem;">Publica Materiales de Apoyo y Actividades por materia y periodo</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h3>Carga de Archivos</h3>
+        <form class="list" style="margin-top:1rem; gap:1rem;">
+          <label>
+            <span>Materia</span>
+            <select id="teacher-upload-course" class="input"></select>
+          </label>
+          <label>
+            <span>Periodo</span>
+            <select id="teacher-upload-period" class="input">
+              <option value="1">Periodo 1</option>
+              <option value="2">Periodo 2</option>
+              <option value="3">Periodo 3</option>
+              <option value="4">Periodo 4</option>
+            </select>
+          </label>
+          <label>
+            <span>Subir Material de Apoyo</span>
+            <input id="teacher-upload-material" class="input" type="file" />
+          </label>
+          <label>
+            <span>Subir Actividad</span>
+            <input id="teacher-upload-activity" class="input" type="file" />
+          </label>
+          <button id="teacher-upload-submit" class="btn" type="button">Publicar</button>
+        </form>
+      </section>
+
+      <section class="card" style="margin-top:1.5rem;">
+        <div class="flex-between" style="gap:1rem; flex-wrap:wrap;">
+          <div class="toolbar" style="gap:0.75rem; flex-wrap:wrap;">
+            <label>
+              <span>Materia</span>
+              <select id="teacher-uploads-filter-course" class="input"></select>
+            </label>
+            <label>
+              <span>Periodo</span>
+              <select id="teacher-uploads-filter-period" class="input">
+                <option value="">Todos</option>
+                <option value="1">Periodo 1</option>
+                <option value="2">Periodo 2</option>
+                <option value="3">Periodo 3</option>
+                <option value="4">Periodo 4</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <h3 style="margin-top:1rem;">Materiales de Apoyo</h3>
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Periodo</th>
+                <th>Archivo</th>
+                <th>Fecha</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-uploads-materials"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.5rem;">Actividades</h3>
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Periodo</th>
+                <th>Archivo</th>
+                <th>Fecha</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-uploads-activities"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

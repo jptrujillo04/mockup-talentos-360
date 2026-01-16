@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Rector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="rector">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/rector/dashboard-rector.html" class="active">Inicio Rector</a>
+        <a href="/rector/mail-rector.html">Correo</a>
+        <a class="logout-link" href="/login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="flex-between" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">Panel Rectoría</p>
+          <h1>Visión 360 del colegio</h1>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3>Búsqueda global</h3>
+            <p style="color:var(--muted);">Encuentra estudiantes, docentes y familias.</p>
+          </div>
+          <div class="toolbar" style="flex:1;">
+            <input class="input" type="text" placeholder="Nombre o documento" />
+            <select class="input">
+              <option>Estudiantes</option>
+              <option>Profesores</option>
+              <option>Familia</option>
+            </select>
+            <button class="btn">Buscar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem; grid-template-columns: repeat(auto-fit,minmax(320px,1fr));">
+        <article class="card">
+          <h3>Perfil Estudiante</h3>
+          <p><strong>Nombre:</strong> Samuel Torres</p>
+          <p><strong>Documento:</strong> 1.094.335.221</p>
+          <p><strong>Grado:</strong> 10°B</p>
+          <p><strong>Estado:</strong> Activo</p>
+          <p><strong>Finanzas:</strong> Saldo pendiente $520.000</p>
+          <div class="toolbar" style="margin-top:1rem;">
+            <button class="btn btn-outline">WhatsApp Padres</button>
+            <button class="btn btn-outline">Enviar Correo</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Perfil Profesor</h3>
+          <p><strong>Nombre:</strong> Claudia Cuervo</p>
+          <p><strong>Documento:</strong> 52.334.221</p>
+          <p><strong>Área:</strong> Física</p>
+          <p><strong>Carga:</strong> 20h/semana</p>
+          <button class="btn btn-outline" style="margin-top:1rem;">Ver Hoja de Vida</button>
+        </article>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem;">
+        <article class="card">
+          <div class="flex-between">
+            <h3>Aspirantes</h3>
+            <button class="btn btn-outline">Exportar Excel</button>
+          </div>
+          <div style="overflow-x:auto; margin-top:1rem;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Cargo</th>
+                  <th>Fecha</th>
+                  <th>CV</th>
+                </tr>
+              </thead>
+              <tbody id="rector-aspirants"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem; grid-template-columns: 1fr 1fr;">
+        <article class="card">
+          <div class="flex-between">
+            <h3>Estudiantes</h3>
+            <button class="btn btn-outline">Exportar Datos</button>
+          </div>
+          <div style="overflow-x:auto; margin-top:1rem;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Grado</th>
+                  <th>Documento</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="rector-students"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="flex-between">
+            <h3>Profesores</h3>
+            <button class="btn btn-outline">Asignar carga</button>
+          </div>
+          <div style="overflow-x:auto; margin-top:1rem;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Área</th>
+                  <th>Horas</th>
+                  <th>CV</th>
+                </tr>
+              </thead>
+              <tbody id="rector-teachers"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" style="margin-top:1.5rem;">
+        <div class="flex-between">
+          <h3>Gestión de Usuarios</h3>
+          <p style="color:var(--muted);">Control de accesos</p>
+        </div>
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Acceso</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="rector-users"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem; grid-template-columns: 1fr 1fr;">
+        <article class="card">
+          <div class="flex-between">
+            <h3>Ajuste de Horarios</h3>
+            <p style="color:var(--muted);">Arrastra y suelta (simulado)</p>
+          </div>
+          <div style="overflow-x:auto; margin-top:1rem;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Bloque</th>
+                  <th>Asignatura</th>
+                  <th>Profesor</th>
+                </tr>
+              </thead>
+              <tbody id="rector-schedule"></tbody>
+            </table>
+          </div>
+          <div class="drag-area" style="margin-top:1rem;">Arrastra profesores aquí para reasignar</div>
+        </article>
+
+        <article class="card">
+          <h3>Observador Institucional</h3>
+          <form class="list" style="margin-top:1rem;">
+            <label>
+              <span>Estudiante</span>
+              <input class="input" type="text" placeholder="Nombre o documento" />
+            </label>
+            <label>
+              <span>Descripción del caso</span>
+              <textarea class="input" rows="4" placeholder="Registrar reporte disciplinario"></textarea>
+            </label>
+            <button class="btn" type="button" onclick="alert('Reporte enviado al equipo de convivencia');">Reportar</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

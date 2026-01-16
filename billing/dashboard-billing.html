@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Facturación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="billing">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/billing/dashboard-billing.html" class="active">Inicio Facturación</a>
+        <a href="/billing/profile-billing.html">Perfil</a>
+        <a href="/billing/mail-billing.html">Correo</a>
+        <a class="logout-link" href="/login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="flex-between" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">Gestión de cartera</p>
+          <h1>Estado general de pagos</h1>
+        </div>
+      </header>
+
+      <form id="concept-form" class="card" style="margin-bottom:1.5rem;">
+        <div>
+          <h3 style="margin:0;">Generar cobro para estudiante</h3>
+        </div>
+
+        <div
+          class="grid"
+          style="margin-top:1.25rem; gap:1.25rem; max-width: 100%; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));"
+        >
+          <label style="grid-column: span 2;">
+            <span>Buscar estudiante</span>
+            <input
+              class="input"
+              id="concept-student-search"
+              type="text"
+              placeholder="Escribe nombre, documento o grado"
+              required
+              list="concept-student-options"
+            />
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select class="input" id="concept-type">
+              <option value="Pensión">Pensión</option>
+              <option value="Seguro">Seguro</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+          <label>
+            <span>Valor</span>
+            <input class="input" id="concept-value" type="number" min="0" placeholder="520000" required />
+          </label>
+          <label>
+            <span>Fecha de vencimiento</span>
+            <input class="input" id="concept-due" type="date" required />
+          </label>
+          <label style="grid-column: span 2;">
+            <span>Notas internas (opcional)</span>
+            <textarea class="input" id="concept-notes" rows="3" placeholder="Ej: Pago corresponde a traslado de sede." style="width:100%;"></textarea>
+          </label>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; justify-content:flex-end; gap:0.4rem;">
+          <button
+            class="btn btn-outline"
+            id="concept-reset"
+            type="button"
+            style="min-width:96px; border-radius:12px; padding:0 0.65rem; font-size:0.8rem; height:32px; line-height:32px;"
+          >
+            Limpiar
+          </button>
+          <button class="btn" type="submit" style="min-width:110px; border-radius:12px; padding:0 0.75rem; font-size:0.85rem; height:34px; line-height:34px;">
+            Crear concepto
+          </button>
+        </div>
+        <datalist id="concept-student-options"></datalist>
+        <div
+          id="concept-success-modal"
+          aria-hidden="true"
+          style="position:fixed; inset:0; background:rgba(6,11,40,0.6); display:none; align-items:center; justify-content:center; z-index:999;"
+        >
+          <div
+            style="background:#fff; border-radius:18px; padding:1.75rem; width:min(400px,90%); box-shadow:0 20px 45px rgba(15,23,42,0.25); text-align:center;"
+          >
+            <div style="width:64px; height:64px; border-radius:50%; background:#10B981; display:flex; align-items:center; justify-content:center; color:white; font-size:1.75rem; margin:0 auto 1rem;">
+              ✓
+            </div>
+            <h3 style="margin:0 0 0.5rem;">Concepto creado</h3>
+            <p id="concept-success-message" style="color:var(--muted); margin-bottom:1.25rem;">
+              El concepto se registró correctamente.
+            </p>
+            <button
+              type="button"
+              id="concept-success-close"
+              class="btn"
+              style="width:100%; border-radius:999px; padding:0.75rem 1rem;"
+            >
+              Entendido
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <section class="card">
+        <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3>Cartera de estudiantes</h3>
+            <p style="color:var(--muted);">Filtra, detecta y envía recordatorios.</p>
+          </div>
+          <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600;">
+            <input type="checkbox" id="toggle-debtors" /> Solo deudores
+          </label>
+        </div>
+        <div class="filter-bar" style="margin-top:1.5rem; flex-wrap:wrap;">
+          <label>
+            Nombre
+            <input class="input" id="billing-filter-name" type="text" placeholder="Buscar por nombre" />
+          </label>
+          <label>
+            Documento
+            <input class="input" id="billing-filter-document" type="text" placeholder="Documento" />
+          </label>
+          <label>
+            Grado
+            <select class="input" id="billing-filter-grade">
+              <option value="">Todos</option>
+            </select>
+          </label>
+          <label>
+            Estado
+            <select class="input" id="billing-filter-status">
+              <option value="">Todos</option>
+            </select>
+          </label>
+        </div>
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Documento</th>
+                <th>Grado</th>
+                <th>Tipo</th>
+                <th>Estado</th>
+                <th>Saldo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="billing-accounts"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" style="margin-top:1rem; display:flex; justify-content:flex-end; align-items:center; gap:0.5rem;">
+          <button class="btn btn-outline" type="button" id="billing-page-prev" style="height:34px; padding:0 0.75rem;">Anterior</button>
+          <span id="billing-page-info" style="font-weight:600; min-width:90px; text-align:center;">1 / 1</span>
+          <button class="btn" type="button" id="billing-page-next" style="height:34px; padding:0 0.75rem;">Siguiente</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

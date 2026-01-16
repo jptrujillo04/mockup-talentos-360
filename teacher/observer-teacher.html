@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Observador (Profesor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="teacher-observer">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/teacher/dashboard-teacher.html">Inicio Profesor</a>
+        <a href="/teacher/profile-teacher.html">Perfil</a>
+        <a href="/teacher/grading-teacher.html">Calificar</a>
+        <a href="/teacher/attendance-teacher.html">Asistencia</a>
+        <a href="/teacher/uploads-teacher.html">Archivos</a>
+        <a href="/teacher/observer-teacher.html" class="active">Observador</a>
+        <a href="/teacher/mail-teacher.html">Correo</a>
+        <a class="logout-link" href="/login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <div class="breadcrumb">OBSERVADOR · PROFESOR</div>
+          <h1>Observador de convivencia</h1>
+          <p style="color:var(--muted); margin-top:0.35rem;">Registrar anotaciones y solicitar firma del estudiante</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="flex-between" style="gap:1rem; flex-wrap:wrap;">
+          <div class="toolbar" style="gap:0.75rem; flex-wrap:wrap;">
+            <label>
+              <span>Estudiante</span>
+              <select class="input" id="teacher-observer-student"></select>
+            </label>
+            <label>
+              <span>Fecha</span>
+              <input class="input" id="teacher-observer-date" type="date" />
+            </label>
+          </div>
+
+          <button class="btn" id="teacher-observer-new" type="button">Nueva anotación</button>
+        </div>
+
+        <div style="overflow:auto; margin-top:1rem;">
+          <table class="table" style="min-width: 1100px;">
+            <thead>
+              <tr>
+                <th>Per</th>
+                <th>Tipo-Descripción</th>
+                <th>Fecha</th>
+                <th>Anota</th>
+                <th>Firma estudiante</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-observer-body"></tbody>
+          </table>
+        </div>
+
+        <div class="flex-between" style="margin-top:1rem; gap:1rem; flex-wrap:wrap;">
+          <p style="color:var(--muted); margin:0;" id="teacher-observer-pagination">Página 1</p>
+          <div class="toolbar" style="gap:0.5rem;">
+            <button class="btn btn-outline" type="button" id="teacher-observer-prev">Anterior</button>
+            <button class="btn btn-outline" type="button" id="teacher-observer-next">Siguiente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="teacher-observer-modal">
+    <div class="modal-content">
+      <div class="flex-between" style="margin-bottom:1rem;">
+        <h3>Nueva anotación</h3>
+        <button style="font-size:1.5rem; line-height:1; background:none;" data-close-modal="teacher-observer-modal">×</button>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+        <label>
+          <span>Periodo</span>
+          <select class="input" id="teacher-observer-period">
+            <option value="1">Periodo 1</option>
+            <option value="2">Periodo 2</option>
+            <option value="3">Periodo 3</option>
+            <option value="4">Periodo 4</option>
+          </select>
+        </label>
+        <label>
+          <span>Tipo</span>
+          <input class="input" id="teacher-observer-type" type="text" placeholder="Ej: LLAMADO DE ATENCIÓN" />
+        </label>
+      </div>
+
+      <label style="margin-top:1rem;">
+        <span>Descripción</span>
+        <textarea class="input" id="teacher-observer-description" rows="3" placeholder="Describe la situación"></textarea>
+      </label>
+
+      <label style="margin-top:1rem;">
+        <span>Descargos / Acción</span>
+        <textarea class="input" id="teacher-observer-action" rows="3" placeholder="Acción o descargo"></textarea>
+      </label>
+
+      <label style="margin-top:1rem; display:flex; align-items:center; gap:0.5rem;">
+        <input type="checkbox" id="teacher-observer-request-sign" />
+        <span style="margin:0;">Solicitar firma del estudiante</span>
+      </label>
+
+      <button class="btn" id="teacher-observer-save" style="margin-top:1.25rem;" type="button">Guardar</button>
+    </div>
+  </div>
+</body>
+
+</html>

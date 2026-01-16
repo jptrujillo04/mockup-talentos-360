@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Gestión Escolar Integral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body class="layout-landing" data-page="landing">
+  <header style="background: linear-gradient(120deg, rgba(27, 75, 140, 0.82), rgba(20, 54, 105, 0.86)), url('https://upload.wikimedia.org/wikipedia/commons/d/da/Charla_en_Escuela.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; color: #fff; padding: 1.5rem 5vw;">
+    <div class="flex-between">
+      <div class="logo" style="font-size: 1.6rem; font-weight: 700;">Talentos 360</div>
+      <nav style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="nosotros.html" style="font-weight: 500;">Nosotros</a>
+        <a href="work-with-us.html" style="font-weight: 500;">Trabaje con Nosotros</a>
+        <a href="https://colegioandalucia.co/wp-content/uploads/2025/12/Tratamiento-de-datos.pdf" target="_blank" rel="noopener noreferrer" style="font-weight: 500;">Política de tratamiento de datos</a>
+        <a href="login.html" class="btn" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);">
+          Iniciar Sesión
+        </a>
+      </nav>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; margin-top: 2.5rem; max-width: 920px;">
+      <div>
+        <p style="letter-spacing: 0.35rem; text-transform: uppercase; font-size: 0.9rem; opacity: 0.85;">Admisiones</p>
+        <h1 style="font-size: clamp(2.8rem, 4vw, 4.2rem); margin: 1rem 0;">Matrículas Abiertas</h1>
+        <p style="opacity: 0.92; max-width: 620px;">Inscripciones disponibles para el año lectivo 2025. Agenda tu visita y conoce nuestra propuesta de formación integral.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+          <a href="work-with-us.html" class="btn" style="background: #fff; color: #143669;">Solicitar información</a>
+        </div>
+        <p style="opacity: 0.9; margin-top: 1.25rem;">Cupos limitados · <strong>¡Aplica hoy!</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 4rem 5vw;">
+    <section id="talentos" class="grid" style="grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); margin-bottom: 4rem;">
+      <article class="card">
+        <h3>Académico</h3>
+        <p>Seguimiento granular de desempeño, rúbricas y reportes consolidados.</p>
+      </article>
+      <article class="card">
+        <h3>Bienestar</h3>
+        <p>Rutas socioemocionales, observador digital y alertas tempranas.</p>
+      </article>
+      <article class="card">
+        <h3>Financiero</h3>
+        <p>Recaudo inteligente, recordatorios automatizados y estado al día.</p>
+      </article>
+      <article class="card">
+        <h3>Talento Humano</h3>
+        <p>Portal de aspirantes y onboarding ágil para nuevos docentes.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer style="padding: 2rem 5vw; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <p>© 2025 Talentos 360 · Ecosistema Educativo</p>
+    <button class="btn btn-outline" id="btn-legal">Protección de Datos</button>
+  </footer>
+
+  <div class="modal" id="modal-legal">
+    <div class="modal-content">
+      <div class="flex-between" style="margin-bottom: 1rem;">
+        <h3>Documentos Legales</h3>
+        <button id="close-legal" style="font-size: 1.5rem; line-height: 1; background: none;">×</button>
+      </div>
+      <table class="table" id="legal-table">
+        <thead>
+          <tr>
+            <th>Documento</th>
+            <th>Tipo</th>
+            <th>Tamaño</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+
+</html>

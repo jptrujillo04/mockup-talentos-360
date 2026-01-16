@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Material de Apoyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="student-resources">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/student/dashboard-student.html">Inicio Estudiante</a>
+        <a href="/student/profile-student.html">Perfil</a>
+        <a href="/student/payments-student.html">Estado de cuenta</a>
+        <a href="/student/grades-student.html">Notas</a>
+        <a href="/student/activities-student.html">Actividades</a>
+        <a href="/student/observer-student.html">Observador</a>
+        <a href="/student/resources-student.html" class="active">Material de apoyo</a>
+        <a href="/student/mail-student.html">Correo</a>
+        <a href="/index.html">Landing</a>
+        <a class="logout-link" href="/login.html">
+          <img data-student-avatar src="https://ui-avatars.com/api/?background=1b4b8c&color=fff&bold=true&name=Estudiante&size=128" alt="Avatar estudiante" />
+          <span>Cerrar Sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <div class="breadcrumb">MATERIAL DE APOYO</div>
+          <h1>Material de apoyo</h1>
+          <p style="color:var(--muted); margin-top:0.35rem;">Selecciona una materia para ver materiales por actividad</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="filter-bar" style="margin-top:0;">
+          <label>
+            <span>Materia</span>
+            <select class="input" id="resources-subject"></select>
+          </label>
+          <label>
+            <span>Buscar</span>
+            <input class="input" id="resources-search" type="text" placeholder="Buscar por actividad o material" />
+          </label>
+        </div>
+
+        <div style="overflow:auto; margin-top:1rem;">
+          <table class="table" style="min-width: 900px;">
+            <thead>
+              <tr>
+                <th>Periodo</th>
+                <th>Actividad</th>
+                <th>Material</th>
+                <th>Tipo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="resources-body"></tbody>
+          </table>
+        </div>
+
+        <div class="flex-between" style="margin-top:1rem; gap:1rem; flex-wrap:wrap;">
+          <p style="color:var(--muted); margin:0;" id="resources-pagination">Página 1</p>
+          <div class="toolbar" style="gap:0.5rem;">
+            <button class="btn btn-outline" type="button" id="resources-prev">Anterior</button>
+            <button class="btn btn-outline" type="button" id="resources-next">Siguiente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

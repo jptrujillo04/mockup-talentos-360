@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Profesor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="teacher">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="./dashboard-teacher.html" class="active">Inicio Profesor</a>
+        <a href="./profile-teacher.html">Perfil</a>
+        <a href="./grading-teacher.html">Calificar</a>
+        <a href="./attendance-teacher.html">Asistencia</a>
+        <a href="./uploads-teacher.html">Archivos</a>
+        <a href="./observer-teacher.html">Observador</a>
+        <a href="./mail-teacher.html">Correo</a>
+        <a class="logout-link" href="../login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="flex-between" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">Panel Docente</p>
+          <h1>Hola, Prof. Cifuentes</h1>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="section-title">Cursos Asignados</h2>
+        <div id="teacher-courses" class="grid" style="grid-template-columns: repeat(auto-fit,minmax(220px,1fr));"></div>
+      </section>
+
+      <section class="card" style="margin-top:1.5rem;">
+        <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3>Calificar actividades</h3>
+            <p style="color:var(--muted); margin-top:0.25rem;">Selecciona materia, actividad y registra notas.</p>
+          </div>
+          <a class="btn btn-outline" href="/teacher/grading-teacher.html">Ir a Calificar</a>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem; grid-template-columns: repeat(auto-fit,minmax(280px,1fr));">
+        <article class="card">
+          <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h3>Asistencia de cursos</h3>
+              <p style="color:var(--muted); margin-top:0.25rem;">Registra presencia, retardos y ausencias por curso y fecha.</p>
+            </div>
+            <a class="btn btn-outline" href="/teacher/attendance-teacher.html">Ir a Asistencia</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h3>Archivos</h3>
+              <p style="color:var(--muted); margin-top:0.25rem;">Publica materiales de apoyo y actividades por materia y periodo.</p>
+            </div>
+            <a class="btn btn-outline" href="/teacher/uploads-teacher.html">Ir a Archivos</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+</body>
+
+</html>

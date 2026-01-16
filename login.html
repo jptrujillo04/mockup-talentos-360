@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Ingreso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body class="layout-auth" data-page="login" style="display:flex; align-items:center; justify-content:center; padding:2rem;">
+  <div class="card" style="max-width:900px; width:100%; display:grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap:2rem;">
+    <div style="background: linear-gradient(160deg, rgba(27, 75, 140, 0.78), rgba(20, 54, 105, 0.86)), url('https://upload.wikimedia.org/wikipedia/commons/d/da/Charla_en_Escuela.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; color:#fff; border-radius:1rem; padding:2.25rem; display:flex; align-items:flex-end; min-height: 360px;">
+      <div>
+        <a href="index.html" style="display:inline-block; color: inherit;">
+          <h1 style="margin:0; font-size: clamp(2.1rem, 3vw, 2.8rem);">Talentos 360</h1>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:1rem;">Acceso</h2>
+      <p style="color:var(--muted); margin-bottom:1.5rem;">Puedes ingresar directamente escribiendo la URL del tablero según tu rol.</p>
+      <section class="card" style="margin-bottom:1.5rem; background:var(--surface);">
+        <h3 style="margin-top:0;">Rutas directas</h3>
+        <p style="color:var(--muted); margin-top:0.35rem;">Copia y pega cualquiera de estas direcciones después del dominio:</p>
+        <ul class="list" style="margin-top:0.75rem;">
+          <li><strong>Estudiante:</strong> <code>/student/dashboard-student.html</code></li>
+          <li><strong>Profesor:</strong> <code>/teacher/dashboard-teacher.html</code></li>
+          <li><strong>Rector:</strong> <code>/rector/dashboard-rector.html</code></li>
+          <li><strong>Psicólogo:</strong> <code>/psychologist/dashboard-psychologist.html</code></li>
+          <li><strong>Facturación:</strong> <code>/billing/dashboard-billing.html</code></li>
+        </ul>
+      </section>
+      <form id="login-form" class="grid" style="gap:1rem;">
+        <input type="hidden" id="selected-role" value="Estudiante" />
+        <label>
+          <span>Usuario institucional</span>
+          <input class="input" type="text" placeholder="usuario@talentos360.edu" required />
+        </label>
+        <label>
+          <span>Contraseña</span>
+          <input class="input" type="password" placeholder="••••••••••" required />
+        </label>
+        <button class="btn" type="submit">Ingresar</button>
+        <a href="index.html" class="btn btn-outline" style="text-align:center;">Regresar</a>
+        <a href="#" style="text-align:center; color:var(--primary);">¿Olvidaste tu contraseña?</a>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

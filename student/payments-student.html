@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Pagos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="student-payments">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/student/dashboard-student.html">Inicio Estudiante</a>
+        <a href="/student/profile-student.html">Perfil</a>
+        <a href="/student/payments-student.html" class="active">Estado de cuenta</a>
+        <a href="/student/grades-student.html">Notas</a>
+        <a href="/student/activities-student.html">Actividades</a>
+        <a href="/student/observer-student.html">Observador</a>
+        <a href="/student/resources-student.html">Material de apoyo</a>
+        <a href="/student/mail-student.html">Correo</a>
+        <a href="/index.html">Landing</a>
+        <a class="logout-link" href="/login.html">
+          <img data-student-avatar src="https://ui-avatars.com/api/?background=1b4b8c&color=fff&bold=true&name=Estudiante&size=128" alt="Avatar estudiante" />
+          <span>Cerrar Sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="flex-between" style="margin-bottom:1.5rem;">
+        <div>
+          <p class="breadcrumb" style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">
+            <a href="/student/dashboard-student.html" style="color:var(--primary); text-decoration:none;">Inicio</a> · Estado de cuenta
+          </p>
+          <h1>Estado de cuenta</h1>
+          <p style="color:var(--muted); margin-top:0.35rem;">Cargos y pagos registrados</p>
+        </div>
+      </header>
+
+      <section class="card" style="margin-top:1.5rem;">
+        <div class="flex-between">
+          <div>
+            <h2 class="section-title" style="margin-bottom:0.25rem;">Estado de cuenta</h2>
+            <p style="color:var(--muted);">Cargos y pagos registrados</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" style="margin-top:1rem;">
+          <label>
+            Buscar
+            <input id="charges-search" class="input" type="text" placeholder="Concepto" />
+          </label>
+          <label>
+            Estado
+            <select id="charges-status">
+              <option value="" selected>Todos</option>
+              <option value="Pagado">Pagado</option>
+              <option value="Pendiente">Pendiente</option>
+            </select>
+          </label>
+          <label>
+            Desde
+            <input id="charges-from" class="input" type="date" />
+          </label>
+          <label>
+            Hasta
+            <input id="charges-to" class="input" type="date" />
+          </label>
+          <label>
+            Por página
+            <select id="charges-page-size">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Concepto</th>
+                <th>Fecha límite</th>
+                <th>Valor</th>
+                <th>Descuento</th>
+                <th>Pago realizado</th>
+                <th>Saldo faltante</th>
+                <th>Estado</th>
+                <th>Imprimir</th>
+              </tr>
+            </thead>
+            <tbody id="charges-body"></tbody>
+          </table>
+        </div>
+
+        <div class="flex-between" style="margin-top:1rem; gap:1rem;">
+          <div style="color: var(--muted);" id="charges-page-info">Página 1</div>
+          <div class="toolbar">
+            <button class="btn btn-outline" id="charges-prev">Anterior</button>
+            <button class="btn btn-outline" id="charges-next">Siguiente</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+
+</html>

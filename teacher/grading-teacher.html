@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Calificar (Profesor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="teacher-grading">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/teacher/dashboard-teacher.html">Inicio Profesor</a>
+        <a href="/teacher/profile-teacher.html">Perfil</a>
+        <a href="/teacher/grading-teacher.html" class="active">Calificar</a>
+        <a href="/teacher/attendance-teacher.html">Asistencia</a>
+        <a href="/teacher/uploads-teacher.html">Archivos</a>
+        <a href="/teacher/observer-teacher.html">Observador</a>
+        <a href="/teacher/mail-teacher.html">Correo</a>
+        <a class="logout-link" href="/login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <div class="breadcrumb">PROFESOR</div>
+          <h1>Calificar actividades</h1>
+          <p style="color:var(--muted); margin-top:0.35rem;">1) Materia · 2) Actividad · 3) Estudiantes</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+          <div class="toolbar" style="flex:1; justify-content:flex-end; flex-wrap:wrap;">
+            <select id="teacher-course" class="input"></select>
+            <select id="teacher-activity" class="input"></select>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Documento</th>
+                <th>Grado</th>
+                <th>Materia</th>
+                <th>Nota</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-students"></tbody>
+          </table>
+        </div>
+
+        <div id="teacher-grading-pagination" class="pagination" style="margin-top:1rem;"></div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

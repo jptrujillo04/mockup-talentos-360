@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Perfil Docente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="teacher-profile">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="./dashboard-teacher.html">Inicio Profesor</a>
+        <a href="./profile-teacher.html" class="active">Perfil</a>
+        <a href="./grading-teacher.html">Calificar</a>
+        <a href="./attendance-teacher.html">Asistencia</a>
+        <a href="./uploads-teacher.html">Archivos</a>
+        <a href="./observer-teacher.html">Observador</a>
+        <a href="./mail-teacher.html">Correo</a>
+        <a class="logout-link" href="../login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="profile-header">
+        <div class="flex-between" style="gap:1rem; flex-wrap:wrap;">
+          <div>
+            <h1 class="profile-title">Perfil del docente</h1>
+            <p style="color:var(--muted); margin-top:0.35rem;">Mantén actualizados tus datos institucionales y el contacto familiar.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="profile-summary" style="margin-bottom:1.25rem;">
+        <div class="profile-summary-item">
+          <div class="profile-summary-label">Docente</div>
+          <div class="profile-summary-value" id="staff-summary-name">-</div>
+        </div>
+        <div class="profile-summary-item">
+          <div class="profile-summary-label">Área</div>
+          <div class="profile-summary-value" id="staff-summary-position">-</div>
+        </div>
+        <div class="profile-summary-item">
+          <div class="profile-summary-label">ID interno</div>
+          <div class="profile-summary-value" id="staff-summary-id">-</div>
+        </div>
+        <div class="profile-summary-item">
+          <div class="profile-summary-label">Sede / Aula</div>
+          <div class="profile-summary-value" id="staff-summary-campus">-</div>
+        </div>
+      </section>
+
+      <section class="grid" style="grid-template-columns: 1fr 2fr; align-items:start;">
+        <article class="card" style="display:flex; flex-direction:column; gap:1rem; align-items:center;">
+          <div class="avatar-ring avatar-ring-lg">
+            <img id="staff-avatar-preview" class="avatar" src="" alt="Avatar colaborador" />
+          </div>
+          <div style="width:100%;">
+            <label style="display:flex; flex-direction:column; gap:0.35rem; font-size:0.85rem; color: var(--muted);">
+              <span>Actualizar foto</span>
+              <input id="staff-avatar" type="hidden" />
+              <input id="staff-avatar-file" type="file" accept="image/*" hidden />
+              <button class="btn btn-outline" type="button" id="staff-avatar-btn">Cargar foto</button>
+            </label>
+          </div>
+          <div class="mini-card" style="width:100%;">
+            <p class="label">Horario laboral</p>
+            <strong id="staff-summary-schedule">-</strong>
+            <p style="color:var(--muted); margin-top:0.25rem;" id="staff-summary-office">-</p>
+          </div>
+        </article>
+
+        <article class="card" id="staff-profile-card">
+          <div class="profile-tabs" role="tablist" aria-label="Perfil de colaborador">
+            <button class="profile-tab active" type="button" data-staff-tab="staff" role="tab" aria-selected="true">Datos del trabajador</button>
+            <button class="profile-tab" type="button" data-staff-tab="family" role="tab" aria-selected="false">Contacto familiar</button>
+          </div>
+
+          <form id="staff-profile-form" class="profile-form">
+            <section class="profile-panel active" data-staff-panel="staff" role="tabpanel">
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                <label>
+                  <span>Nombre completo</span>
+                  <input id="staff-name" class="input input-muted" type="text" required />
+                </label>
+                <label>
+                  <span>Cargo / Área</span>
+                  <input id="staff-position" class="input input-muted" type="text" required />
+                </label>
+                <label>
+                  <span>ID interno</span>
+                  <input id="staff-employee-id" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Tipo documento</span>
+                  <select id="staff-document-type" class="input input-muted">
+                    <option value="">Seleccionar</option>
+                    <option value="C.C.">C.C.</option>
+                    <option value="C.E.">C.E.</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Número documento</span>
+                  <input id="staff-document" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Correo institucional</span>
+                  <input id="staff-email" class="input input-muted" type="email" />
+                </label>
+                <label>
+                  <span>Celular</span>
+                  <input id="staff-phone" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Extensión</span>
+                  <input id="staff-extension" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Sede / Campus</span>
+                  <input id="staff-campus" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Oficina / Aula</span>
+                  <input id="staff-office" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Horario</span>
+                  <input id="staff-schedule" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Fecha de ingreso</span>
+                  <input id="staff-join-date" class="input input-muted" type="date" />
+                </label>
+                <label>
+                  <span>Tipo de sangre</span>
+                  <input id="staff-blood" class="input input-muted" type="text" />
+                </label>
+                <label style="grid-column: span 2;">
+                  <span>Notas médicas / emergencia</span>
+                  <textarea id="staff-emergency-notes" class="input input-muted" rows="2"></textarea>
+                </label>
+              </div>
+            </section>
+
+            <section class="profile-panel" data-staff-panel="family" role="tabpanel" hidden>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                <label>
+                  <span>Nombre del contacto</span>
+                  <input id="family-name" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Relación</span>
+                  <input id="family-relationship" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Teléfono principal</span>
+                  <input id="family-phone" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Teléfono alterno</span>
+                  <input id="family-alt-phone" class="input input-muted" type="text" />
+                </label>
+                <label>
+                  <span>Correo electrónico</span>
+                  <input id="family-email" class="input input-muted" type="email" />
+                </label>
+                <label style="grid-column: span 2;">
+                  <span>Dirección</span>
+                  <input id="family-address" class="input input-muted" type="text" />
+                </label>
+                <label style="grid-column: span 2;">
+                  <span>Notas adicionales</span>
+                  <textarea id="family-notes" class="input input-muted" rows="2"></textarea>
+                </label>
+              </div>
+            </section>
+
+            <div class="profile-actions">
+              <button class="btn" type="submit">Guardar cambios</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section style="margin-top: 1.25rem;">
+        <article class="card">
+          <h3 class="section-title" style="margin-bottom:0.5rem;">Tratamiento de datos personales</h3>
+          <p style="color:var(--muted);">
+            La información registrada en este módulo es confidencial y se emplea únicamente para procesos institucionales, nómina y bienestar docente. Al actualizar tus datos, autorizas su uso conforme a la política de protección de datos de la institución.
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

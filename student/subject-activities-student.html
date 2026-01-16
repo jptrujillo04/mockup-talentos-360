@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Actividades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="student-subject-activities">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/student/dashboard-student.html">Inicio Estudiante</a>
+        <a href="/student/profile-student.html">Perfil</a>
+        <a href="/student/payments-student.html">Estado de cuenta</a>
+        <a href="/student/grades-student.html">Notas</a>
+        <a href="/student/activities-student.html" class="active">Actividades</a>
+        <a href="/student/observer-student.html">Observador</a>
+        <a href="/student/resources-student.html">Material de apoyo</a>
+        <a href="/student/mail-student.html">Correo</a>
+        <a href="/index.html">Landing</a>
+        <a class="logout-link" href="/login.html">
+          <img data-student-avatar src="https://ui-avatars.com/api/?background=1b4b8c&color=fff&bold=true&name=Estudiante&size=128" alt="Avatar estudiante" />
+          <span>Cerrar Sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="dashboard-header" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">
+            <a href="/student/activities-student.html" style="color:var(--primary); text-decoration:none;">Actividades</a> · Materia
+          </p>
+        </div>
+      </header>
+
+      <section class="card" style="margin-bottom:1.5rem;">
+        <div class="flex-between" style="gap:1.25rem; flex-wrap:wrap;">
+          <div>
+            <p class="label" style="margin:0;">Materia</p>
+            <h2 class="section-title" id="subject-info-name" style="margin:0;">-</h2>
+            <p id="subject-info-teacher" style="color:var(--muted); margin:0.35rem 0 0;">Docente asignado</p>
+          </div>
+          <div style="display:flex; gap:1.5rem; flex-wrap:wrap; align-items:flex-start;">
+            <div>
+              <p class="label">Promedio</p>
+              <strong id="subject-info-score">-</strong>
+            </div>
+            <div>
+              <p class="label">Actividades</p>
+              <strong id="subject-info-count">-</strong>
+            </div>
+            <div>
+              <p class="label">Entregadas</p>
+              <strong id="subject-info-submitted">-</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <header style="margin-bottom:1rem;">
+          <h2 class="section-title" style="margin:0;">Actividades por periodo</h2>
+          <p style="color:var(--muted); margin:0.35rem 0 1rem;">Descarga el material del profesor y sube tu evidencia en cada actividad.</p>
+          <div id="subject-period-tabs" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+        </header>
+        <div id="subject-periods" class="list" style="display:flex; flex-direction:column; gap:1.25rem;"></div>
+        <div id="subject-periods-empty" style="display:none; text-align:center; color:var(--muted); padding:2rem 0;">
+          No hay actividades registradas para esta materia.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="activity-upload-modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title">
+      <div class="flex-between" style="gap:1rem; flex-wrap:wrap;">
+        <div>
+          <p class="label" style="margin-bottom:0.25rem;" id="activity-modal-subject">Materia</p>
+          <h3 id="activity-modal-title" style="margin:0;">Subir evidencia</h3>
+          <p style="color:var(--muted); margin:0;">Adjunta archivos y deja un comentario para tu docente.</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="activity-modal-close">Cerrar</button>
+      </div>
+
+      <form id="activity-upload-form" class="list" style="margin-top:1rem; gap:1rem;">
+        <label>
+          Comentarios
+          <textarea id="activity-upload-comment" class="input" rows="3" placeholder="Describe tu entrega (opcional)"></textarea>
+        </label>
+
+        <label>
+          Selecciona archivos
+          <input id="activity-upload-files" class="input" type="file" multiple />
+        </label>
+        <ul id="activity-upload-preview" class="list"></ul>
+
+        <div class="flex-between" style="margin-top:1rem; gap:1rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" type="button" id="activity-upload-cancel">Cancelar</button>
+          <button class="btn" type="submit">Guardar evidencia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

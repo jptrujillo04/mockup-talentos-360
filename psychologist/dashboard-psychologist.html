@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentos 360 | Psicología</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script defer src="/js/data.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+
+<body class="layout-dashboard" data-page="psychologist">
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="logo">Talentos 360</div>
+      <nav>
+        <a href="/psychologist/dashboard-psychologist.html" class="active">Inicio Psicólogo</a>
+        <a href="/psychologist/mail-psychologist.html">Correo</a>
+        <a class="logout-link" href="/login.html">Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-content">
+      <header class="flex-between" style="margin-bottom:1.5rem;">
+        <div>
+          <p style="color:var(--muted); text-transform:uppercase; font-size:0.85rem;">Orientación Escolar</p>
+          <h1>Seguimiento Psicoemocional</h1>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="flex-between" style="flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3>Buscador de estudiantes</h3>
+            <p style="color:var(--muted);">Filtra por nombre, documento o grado.</p>
+          </div>
+          <div class="toolbar">
+            <input class="input" id="psych-search" type="text" placeholder="Nombre o documento" />
+            <select class="input" id="psych-grade">
+              <option value="">Todos los grados</option>
+            </select>
+            <button class="btn" id="psych-clear" type="button">Limpiar</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto; margin-top:1rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Documento</th>
+                <th>Grado</th>
+                <th>Última sesión</th>
+                <th>Estado</th>
+                <th>Plan</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="psych-students"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid" style="margin-top:1.5rem; grid-template-columns: 1.2fr 0.8fr;">
+        <article class="card">
+          <h3>Notas de Diagnóstico</h3>
+          <form id="psych-notes" class="list" style="margin-top:1rem;">
+            <label>
+              <span>Estudiante</span>
+              <input class="input" id="note-student" type="text" placeholder="Nombre del estudiante" required />
+            </label>
+            <label>
+              <span>Tipo de sesión</span>
+              <select class="input" id="note-type" required>
+                <option value="Individual">Individual</option>
+                <option value="Familia">Familia</option>
+                <option value="Grupal">Grupal</option>
+              </select>
+            </label>
+            <label>
+              <span>Notas privadas</span>
+              <textarea class="input" id="note-detail" rows="4" placeholder="Registrar hallazgos" required></textarea>
+            </label>
+            <label>
+              <span>Próximo encuentro</span>
+              <input class="input" id="note-next" type="date" />
+            </label>
+            <button class="btn" type="submit">Guardar Nota</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="flex-between">
+            <h3>Historial de atenciones</h3>
+            <button class="btn btn-outline" type="button" onclick="alert('Exportado a PDF');">Exportar</button>
+          </div>
+          <ul id="psych-history" class="list" style="margin-top:1rem;"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="psych-plan-modal">
+    <div class="modal-content">
+      <div class="flex-between">
+        <h3 id="psych-plan-title">Plan de acompañamiento</h3>
+        <button style="font-size:1.5rem; background:none;" data-close-modal="psych-plan-modal">×</button>
+      </div>
+      <p id="psych-plan-content" style="margin-top:1rem; color:var(--muted);"></p>
+      <div class="toolbar" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="alert('Se notificó a padres de familia.');">Compartir con familia</button>
+        <button class="btn" onclick="alert('Plan actualizado');">Actualizar plan</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
